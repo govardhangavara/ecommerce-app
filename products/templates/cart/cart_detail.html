@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Cart</title>
+
+</head>
+
+<body>
+
+    <h1>Your Cart</h1>
+
+    <hr>
+
+    {% for item in cart_items %}
+
+        <div>
+
+            <h2>
+                {{ item.product.title }}
+            </h2>
+
+            <p>
+                Price:
+                ₹ {{ item.product.price }}
+            </p>
+
+            <br>
+
+            <a href="/cart/decrease/{{ item.id }}/">
+
+                <button>
+                    -
+                </button>
+
+            </a>
+
+            <strong>
+
+                {{ item.quantity }}
+
+            </strong>
+
+            <a href="/cart/increase/{{ item.id }}/">
+
+                <button>
+                    +
+                </button>
+
+            </a>
+
+            <br><br>
+
+            <a href="/cart/remove/{{ item.id }}/">
+
+                <button>
+                    Remove Product
+                </button>
+
+            </a>
+            <br><br>
+
+<a href="/checkout/">
+
+    <button>
+        Buy Now
+    </button>
+
+</a>
+
+            <hr>
+
+        </div>
+
+    {% empty %}
+
+        <h2>
+            Cart is Empty
+        </h2>
+
+    {% endfor %}
+
+    <br>
+
+    <a href="/">
+
+        <button>
+            Continue Shopping
+        </button>
+
+    </a>
+    
+
+
+</body>
+
+
+</html>

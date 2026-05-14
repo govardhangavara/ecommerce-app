@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Profile</title>
+
+</head>
+
+<body>
+
+    <h1>User Profile</h1>
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        <input
+            type="text"
+            name="phone"
+            placeholder="Phone Number"
+            value="{{ profile.phone }}"
+        >
+
+        <br><br>
+
+        <textarea
+            name="address"
+            placeholder="Address"
+        >{{ profile.address }}</textarea>
+
+        <br><br>
+
+        <input
+            type="text"
+            name="city"
+            placeholder="City"
+            value="{{ profile.city }}"
+        >
+
+        <br><br>
+
+        <input
+            type="text"
+            name="pincode"
+            placeholder="Pincode"
+            value="{{ profile.pincode }}"
+        >
+
+        <br><br>
+
+        <button type="submit">
+            Save Profile
+        </button>
+
+    </form>
+    </a>
+
+    <a href="/checkout/my-orders/">
+
+    <button>
+        My Orders
+    </button>
+
+   </a>
+
+<a href="/logout/">
+
+    <button>
+        Logout
+    </button>
+
+</a>
+    
+
+</body>
+
+</html>
