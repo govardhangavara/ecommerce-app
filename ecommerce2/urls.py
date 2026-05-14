@@ -1,34 +1,11 @@
 from django.contrib import admin
 
-from django.urls import (
-    path,
-    include
-)
+from django.urls import path, include
 
 urlpatterns = [
-
-    path(
-        'admin/',
-        admin.site.urls
-    ),
-
-    path(
-        '',
-        include('accounts.urls')
-    ),
-
-    path(
-        '',
-        include('products.urls')
-    ),
-
-    path(
-        'cart/',
-        include('cart.urls')
-    ),
-
-    path(
-        'checkout/',
-        include('orders.urls')
-    ),
+    path("admin/", admin.site.urls),
+    path("", include("accounts.urls")),
+    path("", include("products.urls")),
+    path("cart/", include("cart.urls")),
+    path("checkout/", include("orders.urls")),
 ]

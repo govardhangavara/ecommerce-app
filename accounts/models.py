@@ -5,24 +5,15 @@ from django.contrib.auth.models import User
 
 class UserProfile(models.Model):
 
-    user = models.OneToOneField(
-        User,
-        on_delete=models.CASCADE
-    )
+    user = models.OneToOneField(User, on_delete=models.CASCADE)
 
-    phone = models.CharField(
-        max_length=15
-    )
+    phone = models.CharField(max_length=15)
 
     address = models.TextField()
 
-    city = models.CharField(
-        max_length=100
-    )
+    city = models.CharField(max_length=100)
 
-    pincode = models.CharField(
-        max_length=10
-    )
+    pincode = models.CharField(max_length=10)
 
     def __str__(self):
 
