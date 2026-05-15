@@ -1,7 +1,7 @@
 from django.shortcuts import render, redirect
 
 from django.http import HttpResponse
-
+from django.contrib.auth.decorators import login_required
 
 from django.contrib.auth.models import User
 
@@ -61,7 +61,7 @@ def logout_view(request):
 
 from .models import UserProfile
 
-
+@login_required
 def profile_view(request):
 
     profile, created = UserProfile.objects.get_or_create(user=request.user)
