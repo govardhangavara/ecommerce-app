@@ -21,6 +21,16 @@ def register_view(request):
         if password != confirm_password:
 
             return HttpResponse("Passwords Do Not Match")
+        
+        if User.objects.filter(username=username).exists():
+
+         return render(
+        request,
+        'accounts/register.html',
+        {
+            'error': 'Username already exists'
+        }
+    )
 
         User.objects.create_user(username=username, password=password)
 
