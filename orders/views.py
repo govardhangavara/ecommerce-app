@@ -7,8 +7,7 @@ from accounts.models import UserProfile
 
 def checkout(request):
 
-    profile = UserProfile.objects.get(user=request.user)
-
+    profile, created = UserProfile.objects.get_or_create(user=request.user)
     return render(
         request,
         "orders/checkout.html",
