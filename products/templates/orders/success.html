@@ -1,15 +1,31 @@
-<h1>
-    Order Confirmed
-</h1>
+{% extends "base.html" %}
 
-<p>
-    Your order has been placed successfully.
-</p>
+{% block content %}
 
-<a href="/">
+<div class="text-center mt-5">
 
-    <button>
-        Back To Home
-    </button>
+    <h1 class="text-success">
 
-</a>
+        🎉 Order Placed Successfully
+
+    </h1>
+
+    <br>
+
+    <a href="/checkout/my-orders/"
+       class="btn btn-primary">
+
+        View My Orders
+
+    </a>
+
+    <a href="/"
+       class="btn btn-success">
+
+        Continue Shopping
+
+    </a>
+
+</div>
+
+{% endblock %}

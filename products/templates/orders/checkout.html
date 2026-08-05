@@ -1,36 +1,93 @@
-<h1>Personal Details</h1>
+{% extends "base.html" %}
 
-<form action="/checkout/payment/">
+{% block content %}
 
-    <input
-        type="text"
-        placeholder="Full Name"
-    >
+<div class="row">
 
-    <br><br>
+    <div class="col-md-8">
 
-    <input
-        type="email"
-        placeholder="Email"
-    >
+        <div class="card shadow">
 
-    <br><br>
+            <div class="card-header bg-primary text-white">
 
-    <input
-        type="text"
-        placeholder="Phone Number"
-    >
+                <h3>Shipping Details</h3>
 
-    <br><br>
+            </div>
 
-    <textarea
-        placeholder="Address"
-    ></textarea>
+            <div class="card-body">
 
-    <br><br>
+                <div class="mb-3">
 
-    <button>
-        Continue To Payment
-    </button>
+                    <label class="form-label">Full Name</label>
 
-</form>
+                    <input
+                        class="form-control"
+                        type="text"
+                        value="{{ profile.full_name }}"
+                        readonly>
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label class="form-label">Phone</label>
+
+                    <input
+                        class="form-control"
+                        type="text"
+                        value="{{ profile.phone }}"
+                        readonly>
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label class="form-label">Address</label>
+
+                    <textarea
+                        class="form-control"
+                        rows="4"
+                        readonly>{{ profile.address }}</textarea>
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label class="form-label">City</label>
+
+                    <input
+                        class="form-control"
+                        type="text"
+                        value="{{ profile.city }}"
+                        readonly>
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label class="form-label">Pincode</label>
+
+                    <input
+                        class="form-control"
+                        type="text"
+                        value="{{ profile.pincode }}"
+                        readonly>
+
+                </div>
+
+                <a href="/checkout/payment/"
+                   class="btn btn-success btn-lg">
+
+                    Continue To Payment →
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

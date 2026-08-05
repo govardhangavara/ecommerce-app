@@ -1,78 +1,142 @@
-<!DOCTYPE html>
-<html>
+{% extends "base.html" %}
 
-<head>
+{% block content %}
 
-    <title>Profile</title>
+<div class="row justify-content-center">
 
-</head>
+    <div class="col-md-8">
 
-<body>
+        <div class="card shadow">
 
-    <h1>User Profile</h1>
+            <div class="card-header bg-primary text-white">
 
-    <form method="POST">
+                <h3>👤 My Profile</h3>
 
-        {% csrf_token %}
+            </div>
 
-        <input
-            type="text"
-            name="phone"
-            placeholder="Phone Number"
-            value="{{ profile.phone }}"
-        >
+            <div class="card-body">
 
-        <br><br>
+                <form method="POST">
 
-        <textarea
-            name="address"
-            placeholder="Address"
-        >{{ profile.address }}</textarea>
+                    {% csrf_token %}
 
-        <br><br>
+                    <div class="mb-3">
 
-        <input
-            type="text"
-            name="city"
-            placeholder="City"
-            value="{{ profile.city }}"
-        >
+                        <label class="form-label">
 
-        <br><br>
+                            Full Name
 
-        <input
-            type="text"
-            name="pincode"
-            placeholder="Pincode"
-            value="{{ profile.pincode }}"
-        >
+                        </label>
 
-        <br><br>
+                        <input
+                            type="text"
+                            name="full_name"
+                            class="form-control"
+                            value="{{ profile.full_name }}">
 
-        <button type="submit">
-            Save Profile
-        </button>
+                    </div>
 
-    </form>
-    </a>
+                    <div class="mb-3">
 
-    <a href="/checkout/my-orders/">
+                        <label class="form-label">
 
-    <button>
-        My Orders
-    </button>
+                            Phone Number
 
-   </a>
+                        </label>
 
-<a href="/logout/">
+                        <input
+                            type="text"
+                            name="phone"
+                            class="form-control"
+                            value="{{ profile.phone }}">
 
-    <button>
-        Logout
-    </button>
+                    </div>
 
-</a>
-    
+                    <div class="mb-3">
 
-</body>
+                        <label class="form-label">
 
-</html>
+                            Address
+
+                        </label>
+
+                        <textarea
+                            name="address"
+                            class="form-control"
+                            rows="3">{{ profile.address }}</textarea>
+
+                    </div>
+
+                    <div class="row">
+
+                        <div class="col-md-6">
+
+                            <label class="form-label">
+
+                                City
+
+                            </label>
+
+                            <input
+                                type="text"
+                                name="city"
+                                class="form-control"
+                                value="{{ profile.city }}">
+
+                        </div>
+
+                        <div class="col-md-6">
+
+                            <label class="form-label">
+
+                                Pincode
+
+                            </label>
+
+                            <input
+                                type="text"
+                                name="pincode"
+                                class="form-control"
+                                value="{{ profile.pincode }}">
+
+                        </div>
+
+                    </div>
+
+                    <br>
+
+                    <button
+                        type="submit"
+                        class="btn btn-success">
+
+                        💾 Save Profile
+
+                    </button>
+
+                    <a
+                        href="/checkout/my-orders/"
+                        class="btn btn-primary">
+
+                        📦 My Orders
+
+                    </a>
+
+                    <a
+                        href="/logout/"
+                        class="btn btn-danger">
+
+                        🚪 Logout
+
+                    </a>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

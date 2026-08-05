@@ -21,6 +21,6 @@ class Product(models.Model):
 
     stock = models.IntegerField()
     description = models.TextField()
-
+    image = models.ImageField(upload_to="products/", blank=True, null=True)
     def __str__(self):
         return self.title

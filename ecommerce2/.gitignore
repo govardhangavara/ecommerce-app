@@ -1,6 +1,13 @@
 __pycache__/
 *.pyc
+
 db.sqlite3
-.env
+
 media/
-staticfiles/
+
+venv/
+.env/
+.env
+
+.vscode/
+.idea/

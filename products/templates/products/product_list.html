@@ -1,131 +1,134 @@
-<!DOCTYPE html>
+{% extends "base.html" %}
 
-<html>
+{% block content %}
 
-<head>
+<div class="row mb-4">
 
-    <title>
-        Products
-    </title>
+    <div class="col-md-8">
 
-</head>
+        <h2 class="fw-bold">
+            🛍️ Products
+        </h2>
 
-<body>
+    </div>
 
-    <a href="/profile/">
+    <div class="col-md-4">
 
-        <button>
-            Profile
-        </button>
+        <form method="GET" class="d-flex">
 
-    </a>
+            <input
+                class="form-control me-2"
+                type="text"
+                name="search"
+                placeholder="Search Products"
+            >
 
-    <br><br>
+            <button
+                class="btn btn-primary"
+                type="submit">
 
-    <form method="GET">
+                Search
 
-        <input
-            type="text"
-            name="search"
-            placeholder="Search Products"
-        >
+            </button>
 
-        <button type="submit">
-            Search
-        </button>
+        </form>
 
-    </form>
+    </div>
 
-    <br>
+</div>
 
-    <h1>
-        Products
-    </h1>
-
-    <a href="/cart/">
-
-        <button>
-            View Cart
-        </button>
-
-    </a>
-
-    <hr>
-
-    <h3>
+<h5 class="mb-3">
     Categories
-</h3>
+</h5>
 
-<a href="/">
-
-    <button>
-        All
-    </button>
-
+<a href="/" class="btn btn-dark btn-sm mb-3">
+    All
 </a>
 
 {% for category in categories %}
 
-    <a href="/?category={{ category.id }}">
+<a href="/?category={{ category.id }}"
+   class="btn btn-outline-primary btn-sm mb-3">
 
-        <button>
+    {{ category.name }}
 
-            {{ category.name }}
-
-        </button>
-
-    </a>
+</a>
 
 {% endfor %}
 
-<hr>
+<div class="row">
 
-    {% for product in products %}
+{% for product in products %}
 
-        <div>
+<div class="col-md-4 mb-4">
 
-            <h2>
-                {{ product.title }}
-            </h2>
+<div class="card shadow h-100">
 
-            <p>
-                Price: ₹ {{ product.price }}
-            </p>
+{% if product.image %}
 
-            <p>
-                Stock: {{ product.stock }}
-            </p>
+<img
+src="{{ product.image.url }}"
+class="card-img-top"
+style="height:250px;object-fit:cover;">
 
-            <p>
-                {{ product.description }}
-            </p>
+{% endif %}
 
-            <button onclick="addToCart({{ product.id }})">
+<div class="card-body">
 
-                Add To Cart
+<h4 class="card-title">
 
-            </button>
+{{ product.title }}
 
-            <hr>
+</h4>
 
-        </div>
+<h5 class="text-success">
 
-    {% endfor %}
+₹ {{ product.price }}
 
-    <script>
+</h5>
 
-        function addToCart(productId) {
+<p>
 
-            alert(
-                "Product Added To Cart"
-            );
+{{ product.description }}
 
-            window.location.href =
-                "/cart/add/" + productId + "/";
-        }
+</p>
 
-    </script>
+<p>
 
-</body>
+<b>Stock:</b>
 
-</html>
+{{ product.stock }}
+
+</p>
+
+<button
+class="btn btn-success w-100"
+onclick="addToCart({{ product.id }})">
+
+Add To Cart
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+<script>
+
+function addToCart(productId){
+
+    alert("Product Added To Cart");
+
+    window.location.href="/cart/add/"+productId+"/";
+
+}
+
+</script>
+
+{% endblock %}

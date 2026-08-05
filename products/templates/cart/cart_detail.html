@@ -1,99 +1,158 @@
-<!DOCTYPE html>
-<html>
+{% extends "base.html" %}
 
-<head>
+{% block content %}
 
-    <title>Cart</title>
+<h2 class="mb-4">
+    🛒 Shopping Cart
+</h2>
 
-</head>
+{% if cart_items %}
 
-<body>
+<table class="table table-bordered table-hover align-middle bg-white shadow">
 
-    <h1>Your Cart</h1>
+    <thead class="table-dark">
 
-    <hr>
+        <tr>
+
+            <th>Image</th>
+
+            <th>Product</th>
+
+            <th>Price</th>
+
+            <th>Quantity</th>
+
+            <th>Subtotal</th>
+
+            <th>Remove</th>
+
+        </tr>
+
+    </thead>
+
+    <tbody>
 
     {% for item in cart_items %}
 
-        <div>
+    <tr>
 
-            <h2>
-                {{ item.product.title }}
-            </h2>
+        <td width="150">
 
-            <p>
-                Price:
-                ₹ {{ item.product.price }}
-            </p>
+            {% if item.product.image %}
 
-            <br>
+            <img
+                src="{{ item.product.image.url }}"
+                width="120"
+                class="rounded">
 
-            <a href="/cart/decrease/{{ item.id }}/">
+            {% endif %}
 
-                <button>
-                    -
-                </button>
+        </td>
+
+        <td>
+
+            <strong>{{ item.product.title }}</strong>
+
+        </td>
+
+        <td>
+
+            ₹ {{ item.product.price }}
+
+        </td>
+
+        <td>
+
+            <a href="/cart/decrease/{{ item.id }}/"
+               class="btn btn-danger btn-sm">
+
+                -
 
             </a>
 
-            <strong>
+            <span class="mx-2">
 
                 {{ item.quantity }}
 
-            </strong>
+            </span>
 
-            <a href="/cart/increase/{{ item.id }}/">
+            <a href="/cart/increase/{{ item.id }}/"
+               class="btn btn-success btn-sm">
 
-                <button>
-                    +
-                </button>
+                +
+
+            </a>
+
+        </td>
+
+        <td>
+
+            ₹ {{ item.subtotal }}
+
+        </td>
+
+        <td>
+
+            <a href="/cart/remove/{{ item.id }}/"
+               class="btn btn-outline-danger">
+
+                Remove
 
             </a>
 
-            <br><br>
+        </td>
 
-            <a href="/cart/remove/{{ item.id }}/">
-
-                <button>
-                    Remove Product
-                </button>
-
-            </a>
-            <br><br>
-
-<a href="/checkout/">
-
-    <button>
-        Buy Now
-    </button>
-
-</a>
-
-            <hr>
-
-        </div>
-
-    {% empty %}
-
-        <h2>
-            Cart is Empty
-        </h2>
+    </tr>
 
     {% endfor %}
 
-    <br>
+    </tbody>
 
-    <a href="/">
+</table>
 
-        <button>
-            Continue Shopping
-        </button>
+<div class="text-end mb-4">
+
+    <h3 class="text-success">
+
+        Total Amount : ₹ {{ total_amount }}
+
+    </h3>
+
+</div>
+
+<div class="mt-4">
+
+    <a href="/"
+       class="btn btn-secondary">
+
+        ← Continue Shopping
 
     </a>
-    
 
+    <a href="/checkout/"
+       class="btn btn-primary float-end">
 
-</body>
+        Proceed To Checkout →
 
+    </a>
 
-</html>
+</div>
+
+{% else %}
+
+<div class="alert alert-warning">
+
+    Your Cart is Empty.
+
+</div>
+
+<a href="/"
+   class="btn btn-primary">
+
+    Continue Shopping
+
+</a>
+
+{% endif %}
+
+{% endblock %}

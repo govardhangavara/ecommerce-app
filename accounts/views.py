@@ -73,11 +73,12 @@ from .models import UserProfile
 
 @login_required
 def profile_view(request):
-
+    
     profile, created = UserProfile.objects.get_or_create(user=request.user)
 
     if request.method == "POST":
-
+        profile.full_name = request.POST.get("full_name", "")
+        
         profile.phone = request.POST.get("phone")
 
         profile.address = request.POST.get("address")

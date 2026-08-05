@@ -26,7 +26,9 @@ SECRET_KEY = "django-insecure-n%z5zmvpi##9q45#5jj#bnb^2+u$!759apuecv*sf9n^%fr)ii
 DEBUG = True
 
 ALLOWED_HOSTS = [
-    'ecommerce-app-mpwf.onrender.com'
+    '127.0.0.1',
+    'localhost',
+    'your-app.onrender.com'
 ]
 
 # Application definition
@@ -121,4 +123,14 @@ USE_TZ = True
 # https://docs.djangoproject.com/en/6.0/howto/static-files/
 
 STATIC_URL = "static/"
+
+
+STATICFILES_DIRS = [
+    BASE_DIR / "static",
+]
+
 LOGIN_URL = "/login/"
+
+
+MEDIA_URL = "/media/"
+MEDIA_ROOT = BASE_DIR / "media"

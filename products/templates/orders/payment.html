@@ -1,55 +1,87 @@
-<h1>
-    Payment Page
-</h1>
+{% extends "base.html" %}
 
-<form method="POST">
+{% block content %}
 
-    {% csrf_token %}
+<div class="row justify-content-center">
 
-    <input
-        type="text"
-        name="full_name"
-        placeholder="Full Name"
-        required
-    >
+    <div class="col-md-6">
 
-    <br><br>
+        <div class="card shadow">
 
-    <input
-        type="text"
-        name="phone"
-        placeholder="Phone"
-        required
-    >
+            <div class="card-header bg-success text-white">
 
-    <br><br>
+                <h3>Payment</h3>
 
-    <textarea
-        name="address"
-        placeholder="Address"
-        required
-    ></textarea>
+            </div>
 
-    <br><br>
+            <div class="card-body">
 
-    <select name="payment_method">
+                <h4 class="text-success text-center mb-4">
 
-        <option value="COD">
-            Cash On Delivery
-        </option>
+                    Total Amount
 
-        <option value="ONLINE">
-            Online Payment
-        </option>
+                </h4>
 
-    </select>
+                <h2 class="text-center mb-4">
 
-    <br><br>
+                    ₹ {{ total_amount }}
 
-    <button type="submit">
+                </h2>
 
-        Place Order
+                {% if error %}
 
-    </button>
+                <div class="alert alert-danger">
 
-</form>
+                    {{ error }}
+
+                </div>
+
+                {% endif %}
+
+                <form method="POST">
+
+                    {% csrf_token %}
+
+                    <label class="form-label">
+
+                        Select Payment Method
+
+                    </label>
+
+                    <select
+                        class="form-select mb-4"
+                        name="payment_method">
+
+                        <option value="COD">
+
+                            Cash On Delivery
+
+                        </option>
+
+                        <option value="ONLINE">
+
+                            Online Payment
+
+                        </option>
+
+                    </select>
+
+                    <button
+                        class="btn btn-success btn-lg w-100"
+                        type="submit">
+
+                        Place Order
+
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

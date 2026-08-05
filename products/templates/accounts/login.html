@@ -1,33 +1,85 @@
-<h1>Login</h1>
+{% extends "base.html" %}
 
-<form method="POST">
+{% block content %}
 
-    {% csrf_token %}
+<div class="row justify-content-center mt-5">
 
-    <input
-        type="text"
-        name="username"
-        placeholder="Username"
-    >
+    <div class="col-md-5">
 
-    <br><br>
+        <div class="card shadow">
 
-    <input
-        type="password"
-        name="password"
-        placeholder="Password"
-    >
+            <div class="card-header bg-primary text-white text-center">
 
-    <br><br>
+                <h3>🔐 Login</h3>
 
-    <button>
-        Login
-    </button>
+            </div>
 
-</form>
+            <div class="card-body">
 
-<br>
+                <form method="POST">
 
-<a href="/register/">
-    Register
-</a>
+                    {% csrf_token %}
+
+                    <div class="mb-3">
+
+                        <label class="form-label">
+                            Username
+                        </label>
+
+                        <input
+                            type="text"
+                            name="username"
+                            class="form-control"
+                            placeholder="Enter Username"
+                            required>
+
+                    </div>
+
+                    <div class="mb-3">
+
+                        <label class="form-label">
+                            Password
+                        </label>
+
+                        <input
+                            type="password"
+                            name="password"
+                            class="form-control"
+                            placeholder="Enter Password"
+                            required>
+
+                    </div>
+
+                    <button
+                        type="submit"
+                        class="btn btn-primary w-100">
+
+                        Login
+
+                    </button>
+
+                </form>
+
+                <hr>
+
+                <p class="text-center">
+
+                    Don't have an account?
+
+                    <a href="/register/">
+
+                        Register Here
+
+                    </a>
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
